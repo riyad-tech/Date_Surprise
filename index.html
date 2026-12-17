@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFF9F4" />
+  <meta name="description" content="A private, romantic date invitation made just for you." />
+  <title>A Special Invitation · Will You Go On A Date With Me?</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mood-intro">
+  <!-- Cinematic Layered Backdrop & Lighting Orbs -->
+  <div class="cinema-backdrop" aria-hidden="true">
+    <div class="cinema-orb cinema-orb--1" data-parallax="18"></div>
+    <div class="cinema-orb cinema-orb--2" data-parallax="-22"></div>
+    <div class="cinema-orb cinema-orb--3" data-parallax="12"></div>
+    <div class="cinema-grain"></div>
+    <div class="cinema-vignette"></div>
+  </div>
+
+  <!-- Ambient Floating Rose Petals & Glowing Particles -->
+  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Celebration Petals & Gold Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Story Progress Bar (shown after intro) -->
+  <nav class="story-nav" id="story-nav" aria-label="Invitation chapters" hidden>
+    <ol class="story-nav__list">
+      <li class="story-step is-active" data-step="screen-ask">
+        <span class="story-step__dot"></span>
+        <span class="story-step__label">Question</span>
+      </li>
+      <li class="story-step" data-step="screen-date">
+        <span class="story-step__dot"></span>
+        <span class="story-step__label">Date</span>
+      </li>
+      <li class="story-step" data-step="screen-food">
+        <span class="story-step__dot"></span>
+        <span class="story-step__label">Menu</span>
+      </li>
+      <li class="story-step" data-step="screen-ticket">
+        <span class="story-step__dot"></span>
+        <span class="story-step__label">Our Pass</span>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- Centralized Floating Audio Control Dock -->
+  <aside class="audio-dock" id="audio-dock" aria-label="Audio controls">
+    <button
+      id="music-toggle"
+      class="audio-btn audio-btn--music"
+      type="button"
+      aria-label="Play romantic background music"
+      aria-pressed="false"
+      title="Toggle romantic music"
+    >
+      <svg class="audio-icon audio-icon--note" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
+    <button
+      id="mute-toggle"
+      class="audio-btn audio-btn--mute"
+      type="button"
+      aria-label="Mute all sounds"
+      aria-pressed="false"
+      title="Mute / Unmute"
+    >
+      <svg class="audio-icon audio-icon--vol" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg class="audio-icon audio-icon--muted" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
+
+    <div class="audio-vol-wrap" id="audio-vol-wrap">
+      <input
+        type="range"
+        id="volume-slider"
+        class="audio-slider"
+        min="0"
+        max="1"
+        step="0.02"
+        value="0.65"
+        aria-label="Master volume"
+      />
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ========================================================
+       SCREEN 0: CINEMATIC INTRODUCTION
+       ======================================================== -->
+  <section id="screen-intro" class="screen screen--intro is-active" aria-label="Welcome Invitation">
+    <div class="intro-stage">
+      <p class="eyebrow intro-reveal">A Private Invitation</p>
+      <p class="script-accent intro-reveal">For someone wonderfully special</p>
+      <h1 class="intro-title intro-reveal">You&rsquo;re Invited</h1>
+
+      <!-- Animated Wax-Sealed Invitation Envelope -->
+      <div class="envelope-wrap intro-reveal" id="intro-envelope-wrap" data-tilt="7">
+        <div class="envelope" id="intro-envelope" role="button" tabindex="0" aria-label="Open your invitation">
+          <div class="envelope__glow" aria-hidden="true"></div>
+          <div class="envelope__back"></div>
+          <div class="envelope__letter">
+            <span class="envelope__letter-ornament" aria-hidden="true">✦</span>
+            <span class="envelope__letter-script">Dear You,</span>
+            <span class="envelope__letter-line">I have a little question</span>
+            <span class="envelope__letter-line envelope__letter-line--sub">waiting inside&hellip;</span>
+          </div>
+          <div class="envelope__pocket"></div>
+          <div class="envelope__flap"></div>
+          <div class="wax-seal" aria-hidden="true">
+            <span class="wax-seal__ring"></span>
+            <span class="wax-seal__heart">♥</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="intro-subtitle intro-reveal">
+        Turn up your volume gently for a soft melody, then step inside.
+      </p>
+
+      <div class="intro-actions intro-reveal">
+        <button type="button" class="btn-luxe btn-luxe--primary btn-luxe--lg" id="btn-enter">
+          <span class="btn-luxe__shimmer" aria-hidden="true"></span>
+          <span>Ready for a Special Day?</span>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+        <button type="button" class="btn-text-subtle" id="btn-enter-quiet">
+          Open quietly without music
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SCREEN 1: WILL YOU GO ON A DATE WITH ME?
+       ======================================================== -->
+  <section id="screen-ask" class="screen screen--ask" aria-label="Date Invitation">
+    <div class="botanical botanical--tl" data-parallax="-14" aria-hidden="true"></div>
+    <div class="botanical botanical--br" data-parallax="16" aria-hidden="true"></div>
+
+    <div class="stationery-card stationery-card--sm" id="ask-card" role="dialog" aria-labelledby="ask-heading">
+      <div class="card-foil-frame" aria-hidden="true"></div>
+      <div class="card-corner card-corner--tl" aria-hidden="true"></div>
+      <div class="card-corner card-corner--tr" aria-hidden="true"></div>
+      <div class="card-corner card-corner--bl" aria-hidden="true"></div>
+      <div class="card-corner card-corner--br" aria-hidden="true"></div>
+
+      <header class="card-header">
+        <span class="chapter-tag">Chapter I &middot; The Question</span>
+      </header>
+
+      <div class="card-body card-body--center">
+        <span class="silk-badge" id="ask-badge">♡ IMPORTANT QUESTION ♡</span>
+        <h1 class="display-heading ask-heading" id="ask-heading">Will you go on a date with me? 🥺💗</h1>
+
+        <button
+          type="button"
+          class="portrait-frame"
+          id="ask-media-frame"
+          aria-label="View illustration fullscreen"
+          title="Tap to view closer"
+        >
+          <span class="portrait-frame__shine" aria-hidden="true"></span>
+          <div class="portrait-frame__art" id="ask-art-slot" role="img" aria-label="Cute kawaii bunny asking you on a date"></div>
+          <div class="portrait-frame__footer">
+            <span class="portrait-frame__caption" id="ask-caption">please_say_yes.gif</span>
+            <span class="portrait-frame__zoom" aria-hidden="true">⤢</span>
+          </div>
+        </button>
+
+        <p class="ask-reason" id="ask-reason" role="status" aria-live="polite">
+          I promise good food, cute pics, and unlimited smiles! ✨
+        </p>
+
+        <div class="ask-progress" id="ask-progress" aria-hidden="true"></div>
+
+        <div class="ask-actions" id="ask-actions">
+          <button type="button" class="btn-luxe btn-luxe--primary" id="btn-yes">
+            <span class="btn-luxe__shimmer" aria-hidden="true"></span>
+            <span aria-hidden="true">♥</span>
+            <span>YES, OF COURSE!</span>
+          </button>
+          <button type="button" class="btn-luxe btn-luxe--ghost" id="btn-no">
+            <span id="btn-no-text">NO</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SCREEN 2: CELEBRATION + PICK A DATE & TIME
+       ======================================================== -->
+  <section id="screen-date" class="screen screen--date" aria-label="Choose Date and Time">
+    <div class="stationery-card stationery-card--md">
+      <div class="card-foil-frame" aria-hidden="true"></div>
+
+      <header class="card-header">
+        <span class="chapter-tag">Chapter II &middot; Save the Day</span>
+        <span class="step-tag">Step 1 of 2</span>
+      </header>
+
+      <div class="card-body card-body--center">
+        <span class="silk-badge silk-badge--gold">✨ YAY! SHE SAID YES! ✨</span>
+        <h2 class="display-heading">When should we go? 🗓️💗</h2>
+        <p class="section-sub">Pick a day and vibe that feels just right for you.</p>
+
+        <div class="mini-bunny-banner" id="date-bunny-slot" aria-hidden="true"></div>
+
+        <div class="picker-panel">
+          <label class="picker-label" for="date-input">
+            <span class="picker-label__num">01</span> Choose a date
+          </label>
+          <input type="date" id="date-input" class="luxe-input" required />
+
+          <div class="quick-dates" id="quick-dates" role="group" aria-label="Quick date options">
+            <!-- Populated dynamically -->
+          </div>
+
+          <label class="picker-label picker-label--spaced">
+            <span class="picker-label__num">02</span> Choose time vibe
+          </label>
+          <div class="time-grid" id="time-grid" role="group" aria-label="Time of day">
+            <button type="button" class="time-chip" data-time="Morning Coffee (10:30 AM) ☕" data-hour="10" data-min="30" data-tilt="5">
+              <span class="time-chip__icon" aria-hidden="true">☕</span>
+              <strong>Morning</strong>
+              <small>~10:30 AM</small>
+            </button>
+            <button type="button" class="time-chip" data-time="Lunch Date (1:30 PM) ☀️" data-hour="13" data-min="30" data-tilt="5">
+              <span class="time-chip__icon" aria-hidden="true">☀️</span>
+              <strong>Afternoon</strong>
+              <small>~1:30 PM</small>
+            </button>
+            <button type="button" class="time-chip is-selected" data-time="Golden Sunset (5:00 PM) 🌅" data-hour="17" data-min="0" data-tilt="5">
+              <span class="time-chip__icon" aria-hidden="true">🌅</span>
+              <strong>Sunset</strong>
+              <small>~5:00 PM</small>
+            </button>
+            <button type="button" class="time-chip" data-time="Cozy Dinner (7:30 PM) 🌙" data-hour="19" data-min="30" data-tilt="5">
+              <span class="time-chip__icon" aria-hidden="true">🌙</span>
+              <strong>Dinner</strong>
+              <small>~7:30 PM</small>
+            </button>
+          </div>
+
+          <!-- Soft Live Countdown Preview -->
+          <div class="countdown-preview" id="date-countdown-preview" aria-live="polite">
+            <span class="countdown-preview__dot" aria-hidden="true"></span>
+            <span id="date-countdown-text">Counting down to our moment&hellip;</span>
+          </div>
+        </div>
+
+        <p class="inline-error" id="date-error" role="alert"></p>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-luxe btn-luxe--primary" id="btn-to-food">
+            <span class="btn-luxe__shimmer" aria-hidden="true"></span>
+            <span>Next: Pick Food! 🍕</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SCREEN 3: PICK WHAT TO EAT
+       ======================================================== -->
+  <section id="screen-food" class="screen screen--food" aria-label="Choose Food">
+    <div class="stationery-card stationery-card--lg">
+      <div class="card-foil-frame" aria-hidden="true"></div>
+
+      <header class="card-header">
+        <span class="chapter-tag">Chapter III &middot; The Tasting Menu</span>
+        <span class="step-tag">Step 2 of 2</span>
+      </header>
+
+      <div class="card-body card-body--center">
+        <span class="silk-badge">🍴 CRAVINGS CHECK 🍴</span>
+        <h2 class="display-heading">What would you like to eat? 😋</h2>
+        <p class="section-sub">
+          Tap as many as you want &mdash; my treat! 💗
+          <span class="selection-counter" id="food-counter" aria-live="polite"></span>
+        </p>
+
+        <div class="food-grid" id="food-grid" role="group" aria-label="Food choices">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="custom-food-wrap">
+          <label class="picker-label" for="custom-food-input">Or craving something else? (optional)</label>
+          <input
+            type="text"
+            id="custom-food-input"
+            class="luxe-input"
+            placeholder="e.g., Thai soup, waffles, strawberry matcha..."
+            maxlength="80"
+          />
+        </div>
+
+        <p class="inline-error" id="food-error" role="alert"></p>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-luxe btn-luxe--ghost" id="btn-back-date">
+            ← Back
+          </button>
+          <button type="button" class="btn-luxe btn-luxe--primary" id="btn-confirm-date">
+            <span class="btn-luxe__shimmer" aria-hidden="true"></span>
+            <span>Confirm Our Date! 💌</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SCREEN 4: CINEMATIC FINAL EXPERIENCE & OFFICIAL DATE PASS
+       ======================================================== -->
+  <section id="screen-ticket" class="screen screen--ticket" aria-label="Date Confirmed">
+    <div class="stationery-card stationery-card--md stationery-card--finale">
+      <div class="card-foil-frame" aria-hidden="true"></div>
+
+      <header class="card-header">
+        <span class="chapter-tag">Finale &middot; It&rsquo;s Official</span>
+        <span class="status-tag">✓ Confirmed</span>
+      </header>
+
+      <div class="card-body card-body--center">
+        <span class="silk-badge silk-badge--gold">🎉 IT&rsquo;S A DATE! 🎉</span>
+        <h2 class="display-heading finale-heading">Can&rsquo;t wait to see you! 💗</h2>
+        <p class="script-accent finale-script" id="finale-script">The sweetest chapter begins soon</p>
+
+        <!-- Luxury Foil-Stamped Date Pass -->
+        <article class="date-ticket" id="date-ticket" data-tilt="4">
+          <div class="date-ticket__shimmer" aria-hidden="true"></div>
+          <div class="date-ticket__top">
+            <button
+              type="button"
+              class="ticket-art"
+              id="ticket-art-slot"
+              aria-label="Open keepsake gallery"
+              title="Tap to view keepsake gallery"
+            ></button>
+            <div class="ticket-title-block">
+              <span class="ticket-eyebrow">OFFICIAL DATE PASS &bull; ADMIT TWO</span>
+              <h3 class="ticket-title">Our Cute Little Date 🎀</h3>
+              <span class="ticket-serial">NO. 0001 &middot; VIP RESERVATION</span>
+            </div>
+          </div>
+
+          <div class="date-ticket__tear" aria-hidden="true"></div>
+
+          <div class="date-ticket__details">
+            <div class="ticket-row">
+              <span class="ticket-label">📅 Date</span>
+              <strong class="ticket-value" id="summary-date">&mdash;</strong>
+            </div>
+            <div class="ticket-row">
+              <span class="ticket-label">⏰ Time</span>
+              <strong class="ticket-value" id="summary-time">&mdash;</strong>
+            </div>
+            <div class="ticket-row ticket-row--stack">
+              <span class="ticket-label">🍽️ Menu</span>
+              <div class="summary-foods" id="summary-foods"></div>
+            </div>
+          </div>
+
+          <!-- Live Countdown Strip -->
+          <div class="ticket-countdown" id="ticket-countdown" aria-label="Countdown to our date">
+            <div class="cd-unit"><strong id="cd-days">00</strong><span>Days</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit"><strong id="cd-hours">00</strong><span>Hours</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit"><strong id="cd-mins">00</strong><span>Mins</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit"><strong id="cd-secs">00</strong><span>Secs</span></div>
+          </div>
+        </article>
+
+        <!-- Final Surprise: Sealed Love Letter & Keepsake Gallery -->
+        <div class="surprise-strip">
+          <button type="button" class="surprise-card" id="btn-open-letter">
+            <span class="surprise-card__seal" aria-hidden="true">💌</span>
+            <span class="surprise-card__copy">
+              <strong>Open Your Secret Note</strong>
+              <small>A little love letter sealed just for you</small>
+            </span>
+            <span class="surprise-card__arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="surprise-card surprise-card--gallery" id="btn-open-gallery">
+            <span class="surprise-card__seal" aria-hidden="true">✦</span>
+            <span class="surprise-card__copy">
+              <strong>Sweet Moments</strong>
+              <small>Browse Mochi&rsquo;s keepsake cards</small>
+            </span>
+            <span class="surprise-card__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <p class="ticket-note">
+          Screenshot this pass or tap Copy and send it to me! 🥺💕
+        </p>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-luxe btn-luxe--primary" id="btn-copy">
+            <span class="btn-luxe__shimmer" aria-hidden="true"></span>
+            <span id="btn-copy-label">📋 Copy Date Details</span>
+          </button>
+          <button type="button" class="btn-luxe btn-luxe--champagne" id="btn-confetti">
+            🎉 Celebrate!
+          </button>
+          <button type="button" class="btn-luxe btn-luxe--ghost" id="btn-edit-plan">
+            ↺ Change Plan
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       MODAL 1: INTERACTIVE LOVE LETTER (EDITABLE FINAL MESSAGE)
+       ======================================================== -->
+  <div class="modal-overlay" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-title" hidden>
+    <div class="modal-backdrop" data-close-modal="letter-modal"></div>
+    <div class="modal-sheet modal-sheet--letter">
+      <button type="button" class="modal-close" data-close-modal="letter-modal" aria-label="Close love letter">&times;</button>
+
+      <div class="letter-paper">
+        <div class="letter-paper__ornament" aria-hidden="true">✦ &nbsp; ♥ &nbsp; ✦</div>
+        <h3 class="letter-title" id="letter-title">My Dearest,</h3>
+
+        <div class="letter-body" id="letter-display">
+          <!-- Populated from editable CONFIG / localStorage -->
+        </div>
+
+        <div class="letter-editor-wrap" id="letter-editor-wrap" hidden>
+          <label class="sr-only" for="letter-textarea">Edit your romantic message</label>
+          <textarea id="letter-textarea" class="letter-textarea" rows="5" maxlength="500"></textarea>
+          <div class="letter-editor-actions">
+            <button type="button" class="btn-luxe btn-luxe--ghost btn-luxe--sm" id="btn-cancel-letter">Cancel</button>
+            <button type="button" class="btn-luxe btn-luxe--primary btn-luxe--sm" id="btn-save-letter">Save Note</button>
+          </div>
+        </div>
+
+        <p class="letter-signoff" id="letter-signoff">Counting every moment, yours ♥</p>
+
+        <div class="letter-footer">
+          <button type="button" class="btn-text-subtle" id="btn-edit-letter">✎ Edit message</button>
+          <button type="button" class="btn-text-subtle" id="btn-reset-letter" hidden>↺ Reset default</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 2: FULLSCREEN KEEPSAKE / ILLUSTRATION VIEWER
+       ======================================================== -->
+  <div class="modal-overlay" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="modal-backdrop" data-close-modal="lightbox-modal"></div>
+    <div class="lightbox">
+      <button type="button" class="modal-close modal-close--light" data-close-modal="lightbox-modal" aria-label="Close viewer">&times;</button>
+
+      <div class="lightbox__stage">
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous card">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+
+        <figure class="lightbox__figure">
+          <div class="lightbox__art" id="lightbox-art"></div>
+          <figcaption class="lightbox__meta">
+            <span class="lightbox__counter" id="lightbox-counter">1 / 6</span>
+            <strong class="lightbox__caption" id="lightbox-caption"></strong>
+            <span class="lightbox__sub" id="lightbox-sub"></span>
+          </figcaption>
+        </figure>
+
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next card">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP 3 + ScrollTrigger (deferred; app gracefully works without it) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
